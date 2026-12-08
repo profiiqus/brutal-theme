@@ -6,6 +6,8 @@ shadows, heavy uppercase type, electric cyan `#00d5ff` + amber `#ffb000`.
 One plain CSS file, no JavaScript, no build step. Every colour, font and size is a
 CSS custom property, so re-theming is a few lines.
 
+**Live showcase: <https://brutalist.pavelfesenko.com>**
+
 Open [`index.html`](index.html) for a showcase of every component. The bar at the
 top switches between the six colour palettes and light / dark mode.
 
@@ -27,10 +29,11 @@ top switches between the six colour palettes and light / dark mode.
 ```
 
 Copy `dist/brutal.min.css` (minified, ~23 KB) or `brutal.css` (readable, commented)
-next to your page. Once the repo is on GitHub you can also load it from jsDelivr:
+next to your page. When the repository is public you can also load a fixed version from jsDelivr:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/profiiqus/brutal-theme@main/dist/brutal.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/profiiqus/brutal-theme@v1.0.0/dist/brutal.min.css">
+<script src="https://cdn.jsdelivr.net/gh/profiiqus/brutal-theme@v1.0.0/brutal.js"></script>
 ```
 
 Then a minimal page:

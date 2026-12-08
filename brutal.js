@@ -1,5 +1,5 @@
 /*!
- * brutal.js v0.2.0 – optional helpers for brutal.css (MIT)
+ * brutal.js v1.0.0 – optional helpers for brutal.css (MIT)
  * - [data-dismiss] / .b-alert__close  closes its .b-alert
  * - .b-chip[data-filter] inside [data-filter-for="#list"] filters .b-tag[data-cat]
  * - [data-palette-set="name"] and [data-theme-set="auto|light|dark"] switch
