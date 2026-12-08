@@ -1,5 +1,5 @@
 {
-  "name": "brutal-css",
+  "name": "brutal-theme",
   "version": "0.1.0",
   "description": "Brutalist CSS: hard borders, hard shadows, heavy type, cyan + amber.",
   "main": "dist/brutal.min.css",
@@ -11,5 +11,6 @@
   "devDependencies": {
     "lightningcss-cli": "^1.33.0"
   },
+  "repository": "github:profiiqus/brutal-theme",
   "license": "MIT"
 }

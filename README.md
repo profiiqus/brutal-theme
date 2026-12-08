@@ -25,7 +25,7 @@ Copy `dist/brutal.min.css` (minified, 16 KB) or `brutal.css` (readable, commente
 next to your page. Once the repo is on GitHub you can also load it from jsDelivr:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/profiiqus/brutal-css@main/dist/brutal.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/profiiqus/brutal-theme@main/dist/brutal.min.css">
 ```
 
 Then a minimal page:
