@@ -1,0 +1,15 @@
+{
+  "name": "brutal-css",
+  "version": "0.1.0",
+  "description": "Brutalist CSS: hard borders, hard shadows, heavy type, cyan + amber.",
+  "main": "dist/brutal.min.css",
+  "style": "brutal.css",
+  "files": ["brutal.css", "dist/"],
+  "scripts": {
+    "build": "lightningcss --minify --targets \">= 0.5%, not dead\" brutal.css -o dist/brutal.min.css"
+  },
+  "devDependencies": {
+    "lightningcss-cli": "^1.33.0"
+  },
+  "license": "MIT"
+}

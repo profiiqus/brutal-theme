@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>brutal.css · showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="brutal.css">
+  <style>
+    /* showcase-only helpers */
+    .demo { margin-top: 28px; }
+    .demo > h3 { margin-bottom: 14px; }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 14px; }
+    .swatch { border: 3px solid var(--b-ink); background: var(--b-paper); color: var(--b-ink); font-size: .8rem; }
+    .swatch i { display: block; height: 64px; border-bottom: 3px solid var(--b-ink); }
+    .swatch span { display: block; padding: 6px 8px; font-family: var(--b-font-mono); }
+    .theme-toggle { position: fixed; top: 16px; right: 16px; z-index: 10; }
+  </style>
+</head>
+<body class="b-dots">
+
+  <button class="b-btn b-btn--sm theme-toggle" type="button" id="theme">Theme: auto</button>
+
+  <main class="b-page">
+
+    <nav class="b-nav" aria-label="Showcase">
+      <a class="b-nav__brand" href="#">brutal.css</a>
+      <div class="b-nav__links">
+        <a href="#type" aria-current="page">Type</a>
+        <a href="#buttons">Buttons</a>
+        <a href="#cards">Cards</a>
+        <a href="#chips">Chips</a>
+        <a href="#forms">Forms</a>
+        <a href="#misc">Misc</a>
+      </div>
+    </nav>
+
+    <!-- ============ HERO ============ -->
+    <header class="b-section" style="margin-top:56px">
+      <p class="b-kicker">CSS library · v0.1.0</p>
+      <h1 class="b-display">
+        <span>Brutal</span>
+        <span class="b-block">Styles</span>
+      </h1>
+      <p class="b-lead">
+        Hard borders, hard shadows and heavy type. One CSS file, no build step,
+        everything themable through CSS custom properties.
+      </p>
+      <div class="b-row" style="margin-top:28px">
+        <a class="b-btn b-btn--primary b-btn--lg" href="#type">Get started</a>
+        <a class="b-btn b-btn--ghost b-btn--lg" href="#tokens">Tokens</a>
+      </div>
+    </header>
+
+    <!-- ============ TOKENS ============ -->
+    <section class="b-section" id="tokens">
+      <h2 class="b-heading">Colour tokens</h2>
+      <div class="swatches">
+        <div class="swatch"><i style="background:var(--b-primary)"></i><span>--b-primary</span></div>
+        <div class="swatch"><i style="background:var(--b-accent)"></i><span>--b-accent</span></div>
+        <div class="swatch"><i style="background:var(--b-bg)"></i><span>--b-bg</span></div>
+        <div class="swatch"><i style="background:var(--b-text)"></i><span>--b-text</span></div>
+        <div class="swatch"><i style="background:var(--b-muted)"></i><span>--b-muted</span></div>
+        <div class="swatch"><i style="background:var(--b-paper)"></i><span>--b-paper</span></div>
+        <div class="swatch"><i style="background:var(--b-success)"></i><span>--b-success</span></div>
+        <div class="swatch"><i style="background:var(--b-danger)"></i><span>--b-danger</span></div>
+      </div>
+    </section>
+
+    <!-- ============ TYPOGRAPHY ============ -->
+    <section class="b-section" id="type">
+      <h2 class="b-heading b-heading--primary">Typography</h2>
+
+      <h1>Heading 1</h1>
+      <h2>Heading 2</h2>
+      <h3>Heading 3</h3>
+      <h4>Heading 4</h4>
+      <h5>Heading 5</h5>
+      <h6>Heading 6</h6>
+
+      <div class="demo">
+        <p class="b-kicker">.b-kicker · small label above a title</p>
+        <p class="b-lead">.b-lead: a bigger, muted intro paragraph that sits under the main title and sets the tone.</p>
+      </div>
+
+      <div class="demo b-prose">
+        <p>
+          Body text uses <strong>Archivo</strong>. Links are <a href="#">thick and underlined</a>,
+          and there is an <a class="b-link--accent" href="#">accent variant</a> too.
+          You can <mark>highlight</mark> words, write <code>inline code</code>
+          or press <kbd>Ctrl</kbd> + <kbd>K</kbd>.
+        </p>
+        <p>
+          A second paragraph in <code>.b-prose</code> gets more spacing and a
+          comfortable line length. <small>Small print looks like this.</small>
+        </p>
+      </div>
+
+      <div class="demo">
+        <h3>Block highlights</h3>
+        <p style="font-family:var(--b-font-display);font-size:2rem;text-transform:uppercase;line-height:1.3">
+          <span class="b-block">Primary</span>
+          <span class="b-block b-block--accent">Accent</span>
+          <span class="b-block b-block--paper">Paper</span>
+        </p>
+      </div>
+
+      <div class="demo b-grid b-grid--2">
+        <div>
+          <h3>Lists</h3>
+          <ul>
+            <li>Kubernetes</li>
+            <li>Terraform</li>
+            <li>Argo CD</li>
+          </ul>
+          <ol>
+            <li>Write it as code</li>
+            <li>Ship it with a pipeline</li>
+            <li>Watch it with monitoring</li>
+          </ol>
+        </div>
+        <div>
+          <h3>Quote</h3>
+          <blockquote>
+            Infrastructure should be boring in the best way.
+            <cite>– someone at 3 a.m.</cite>
+          </blockquote>
+        </div>
+      </div>
+
+      <div class="demo">
+        <h3>Code block</h3>
+<pre><code>&lt;link rel="stylesheet" href="brutal.min.css"&gt;
+&lt;a class="b-btn b-btn--primary" href="#"&gt;Click me&lt;/a&gt;</code></pre>
+      </div>
+
+      <div class="demo">
+        <h3>Link list</h3>
+        <ul class="b-links">
+          <li><a class="b-link--big" href="#">LinkedIn</a></li>
+          <li><a class="b-link--big" href="#">GitHub</a></li>
+          <li><a class="b-link--big" href="#">Mastodon</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ BUTTONS ============ -->
+    <section class="b-section" id="buttons">
+      <h2 class="b-heading">Buttons</h2>
+      <div class="b-row">
+        <button class="b-btn" type="button">Default</button>
+        <button class="b-btn b-btn--primary" type="button">Primary</button>
+        <button class="b-btn b-btn--accent" type="button">Accent</button>
+        <button class="b-btn b-btn--ghost" type="button">Ghost</button>
+        <button class="b-btn b-btn--danger" type="button">Danger</button>
+        <button class="b-btn" type="button" disabled>Disabled</button>
+      </div>
+      <div class="b-row" style="margin-top:20px">
+        <button class="b-btn b-btn--primary b-btn--sm" type="button">Small</button>
+        <button class="b-btn b-btn--primary" type="button">Normal</button>
+        <button class="b-btn b-btn--primary b-btn--lg" type="button">Large ↗</button>
+      </div>
+      <div style="margin-top:20px;max-width:360px">
+        <a class="b-btn b-btn--accent b-btn--block" href="#">Full width link</a>
+      </div>
+    </section>
+
+    <!-- ============ CARDS ============ -->
+    <section class="b-section" id="cards">
+      <h2 class="b-heading b-heading--primary">Cards</h2>
+
+      <h3>Link cards (hover them)</h3>
+      <div class="b-grid b-grid--3">
+        <a class="b-card b-card--link b-card--primary" href="#">
+          <span class="b-card__title">CV</span>
+          <span class="b-card__sub">Experience and projects</span>
+          <span class="b-card__arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="b-card b-card--link" href="#">
+          <span class="b-card__title">GIT</span>
+          <span class="b-card__sub">github.com/profiiqus</span>
+          <span class="b-card__arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="b-card b-card--link b-card--accent" href="#">
+          <span class="b-card__title">Email</span>
+          <span class="b-card__sub">hello@example.com</span>
+          <span class="b-card__arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <h3 style="margin-top:40px">Content cards</h3>
+      <div class="b-grid b-grid--3">
+        <article class="b-card b-card--shadow">
+          <span class="b-label b-label--primary" style="align-self:flex-start">New</span>
+          <h3 class="b-card__title b-card__title--sm">Paper card</h3>
+          <p>Static card with a hard cyan shadow. Use it for any boxed content.</p>
+          <div class="b-card__footer"><a href="#">Read more</a></div>
+        </article>
+        <article class="b-card b-card--primary b-card--shadow">
+          <h3 class="b-card__title b-card__title--sm">Primary card</h3>
+          <p>Cyan background, amber shadow, dark text.</p>
+          <div class="b-card__footer"><strong>99.98 %</strong> uptime</div>
+        </article>
+        <article class="b-card b-card--dark">
+          <h3 class="b-card__title b-card__title--sm">Dark card</h3>
+          <p>Follows the page colours, border in the text colour.</p>
+          <div class="b-card__footer">v0.1.0</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ CHIPS / TAGS ============ -->
+    <section class="b-section" id="chips">
+      <h2 class="b-heading">Chips, tags &amp; labels</h2>
+
+      <h3>Filter chips + tags</h3>
+      <div class="b-row" role="group" aria-label="Filter" style="margin-bottom:18px">
+        <button class="b-chip" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="b-chip" type="button" data-filter="infra" aria-pressed="false">Infra</button>
+        <button class="b-chip" type="button" data-filter="ci" aria-pressed="false">CI/CD</button>
+        <button class="b-chip" type="button" data-filter="lang" aria-pressed="false">Languages</button>
+      </div>
+      <ul class="b-tags" id="tags">
+        <li class="b-tag" data-cat="infra">Kubernetes</li>
+        <li class="b-tag" data-cat="infra">Docker</li>
+        <li class="b-tag" data-cat="infra">Terraform</li>
+        <li class="b-tag" data-cat="ci">GitHub Actions</li>
+        <li class="b-tag" data-cat="ci">Argo CD</li>
+        <li class="b-tag" data-cat="lang">Bash</li>
+        <li class="b-tag" data-cat="lang">Go</li>
+      </ul>
+
+      <h3 style="margin-top:36px">Labels &amp; badges</h3>
+      <div class="b-row">
+        <span class="b-label">Paper</span>
+        <span class="b-label b-label--primary">Primary</span>
+        <span class="b-label b-label--accent">Accent</span>
+        <span class="b-label b-label--success">Online</span>
+        <span class="b-label b-label--danger">Down</span>
+      </div>
+      <p style="margin-top:16px">Notifications <span class="b-badge">3</span> &nbsp; Pull requests <span class="b-badge">12</span></p>
+    </section>
+
+    <!-- ============ FORMS ============ -->
+    <section class="b-section" id="forms">
+      <h2 class="b-heading b-heading--primary">Forms</h2>
+      <form class="b-grid b-grid--2" onsubmit="return false">
+        <div>
+          <div class="b-field">
+            <label for="f-name">Name</label>
+            <input class="b-input" id="f-name" placeholder="Jane Doe">
+          </div>
+          <div class="b-field">
+            <label for="f-mail">Email</label>
+            <input class="b-input" id="f-mail" type="email" value="not-an-email" aria-invalid="true">
+            <span class="b-hint b-hint--error">That doesn't look like an email.</span>
+          </div>
+          <div class="b-field">
+            <label for="f-topic">Topic</label>
+            <select class="b-select" id="f-topic">
+              <option>Infrastructure</option>
+              <option>Pipelines</option>
+              <option>Monitoring</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <div class="b-field">
+            <label for="f-msg">Message</label>
+            <textarea class="b-textarea" id="f-msg" placeholder="What's up?"></textarea>
+            <span class="b-hint">Plain text, no attachments.</span>
+          </div>
+          <div class="b-field">
+            <span class="b-field-label">Options</span>
+            <label class="b-check"><input type="checkbox" checked> Send me a copy</label>
+            <label class="b-check"><input type="radio" name="r" checked> Reply by email</label>
+            <label class="b-check"><input type="radio" name="r"> Reply on Matrix</label>
+          </div>
+          <button class="b-btn b-btn--primary" type="submit">Send ↗</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ============ MISC ============ -->
+    <section class="b-section" id="misc">
+      <h2 class="b-heading">Alerts, table, media</h2>
+
+      <div class="b-stack">
+        <div class="b-alert"><strong>Info</strong> Deploy started on s2.</div>
+        <div class="b-alert b-alert--accent"><strong>Heads up</strong> Certificate expires in 7 days.</div>
+        <div class="b-alert b-alert--success"><strong>Done</strong> All 42 checks passed.</div>
+        <div class="b-alert b-alert--danger"><strong>Error</strong> Pipeline failed at step “build”.</div>
+      </div>
+
+      <div class="demo b-table-wrap">
+        <table class="b-table">
+          <thead><tr><th>Service</th><th>Status</th><th>Uptime</th></tr></thead>
+          <tbody>
+            <tr><td>web</td><td><span class="b-label b-label--success">Up</span></td><td>99.99 %</td></tr>
+            <tr><td>api</td><td><span class="b-label b-label--accent">Degraded</span></td><td>99.20 %</td></tr>
+            <tr><td>worker</td><td><span class="b-label b-label--danger">Down</span></td><td>97.10 %</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="demo">
+        <h3>Progress</h3>
+        <div class="b-progress" role="progressbar" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100"><span style="--value:72%"></span></div>
+      </div>
+
+      <hr class="b-divider">
+
+      <h3>Media: framed picture + text</h3>
+      <div class="b-media">
+        <figure class="b-media__img">
+          <svg class="b-frame" viewBox="0 0 90 100" role="img" aria-label="Placeholder picture" style="width:100%;height:auto;background:var(--b-primary)">
+            <rect x="22" y="20" width="46" height="46" fill="#0b0c0f"/>
+            <rect x="12" y="74" width="66" height="26" fill="#0b0c0f"/>
+          </svg>
+        </figure>
+        <div class="b-prose">
+          <p>
+            <code>.b-media</code> puts a framed picture on the left and text on the right.
+            On phones the picture floats and the text wraps around it, the same as the
+            About me section on the homepage.
+          </p>
+          <p><code>.b-frame</code> adds the border and the hard amber shadow. Use
+            <code>.b-frame--primary</code> for a cyan one.</p>
+        </div>
+      </div>
+
+      <hr>
+      <p class="b-muted">Plain <code>&lt;hr&gt;</code> above, striped <code>.b-divider</code> before the media block.</p>
+    </section>
+
+  </main>
+
+  <footer class="b-footer">brutal.css · MIT · made for pavelfesenko.com</footer>
+
+  <script>
+    // Filter chips (same behaviour as on the homepage)
+    const chips = document.querySelectorAll('.b-chip');
+    chips.forEach((chip) => chip.addEventListener('click', () => {
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      document.querySelectorAll('#tags .b-tag').forEach((t) =>
+        t.classList.toggle('is-dim', chip.dataset.filter !== 'all' && t.dataset.cat !== chip.dataset.filter));
+    }));
+
+    // Theme switch: auto -> light -> dark
+    const btn = document.getElementById('theme');
+    const modes = ['auto', 'light', 'dark'];
+    btn.addEventListener('click', () => {
+      const next = modes[(modes.indexOf(btn.dataset.mode || 'auto') + 1) % 3];
+      btn.dataset.mode = next;
+      btn.textContent = 'Theme: ' + next;
+      if (next === 'auto') document.documentElement.removeAttribute('data-theme');
+      else document.documentElement.dataset.theme = next;
+    });
+  </script>
+</body>
+</html>
