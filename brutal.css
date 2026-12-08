@@ -1,5 +1,5 @@
 /*!
- * brutal.css v0.1.0
+ * brutal.css v0.2.0
  * Brutalist styles from pavelfesenko.com: hard borders, hard shadows,
  * heavy type, electric cyan + amber. Plain CSS, no build step needed.
  * MIT License
@@ -7,23 +7,30 @@
 
 /* =====================================================================
    1. TOKENS
-   Change any of these on :root (or on any element) to re-theme.
+   Three layers:
+   a) palette  – the two brand colours + background tint
+                 (data-palette="cyan|bubblegum|acid|riso|sunset|grape" on <html>)
+   b) mode     – dark or light (follows the system, or data-theme="dark|light")
+   c) the --b-* tokens every component reads. Override any of them yourself.
    ===================================================================== */
 :root {
-  /* Colours (dark theme is the default) */
-  --b-bg: #0b0c0f;
+  /* a) Palette: cyan + amber (default, from pavelfesenko.com) */
+  --b-primary: #00d5ff;        /* electric cyan */
+  --b-on-primary: #0b0c0f;     /* text on primary */
+  --b-accent: #ffb000;         /* amber */
+  --b-on-accent: #0b0c0f;      /* text on accent */
+  --b-bg-dark: #0b0c0f;        /* page background in dark mode */
+  --b-bg-light: #f3f1eb;       /* page background in light mode */
+
+  /* b) Dark mode (default) */
+  --b-bg: var(--b-bg-dark);
   --b-text: #f2f4f8;
   --b-muted: #a3aab7;
   --b-paper: #eef1f5;          /* light surface for cards, labels */
   --b-ink: #0b0c0f;            /* borders and text on light surfaces */
   --b-line: #2a2e36;           /* quiet borders, dividers */
   --b-dots: rgba(255, 255, 255, .07);
-
-  --b-primary: #00d5ff;        /* electric cyan */
-  --b-on-primary: #0b0c0f;     /* text on primary */
-  --b-accent: #ffb000;         /* amber */
-  --b-on-accent: #0b0c0f;      /* text on accent */
-  --b-accent-text: #ffb000;    /* accent when used as text colour */
+  --b-accent-text: var(--b-accent);  /* accent when used as text colour */
   --b-success: #2bd576;
   --b-danger: #ff4d5e;
   --b-on-status: #0b0c0f;
@@ -51,34 +58,70 @@
   color-scheme: dark;
 }
 
-/* Light theme: follows the system unless data-theme is set */
+/* Light mode: follows the system unless data-theme="dark" is set */
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
-    --b-bg: #f3f1eb;
+    --b-bg: var(--b-bg-light);
     --b-text: #0b0c0f;
     --b-muted: #555b67;
     --b-paper: #ffffff;
     --b-line: #d5d2c9;
     --b-dots: rgba(0, 0, 0, .09);
-    --b-accent-text: #8f5a00;  /* amber is too light as text on light bg */
+    /* bright accents are too light as text on a light page: darken them */
+    --b-accent-text: color-mix(in oklab, var(--b-accent) 52%, #000);
     --b-success: #14a352;
     --b-danger: #e0243a;
     color-scheme: light;
   }
 }
-[data-theme="light"] {
-  --b-bg: #f3f1eb;
+:root[data-theme="light"] {
+  --b-bg: var(--b-bg-light);
   --b-text: #0b0c0f;
   --b-muted: #555b67;
   --b-paper: #ffffff;
   --b-line: #d5d2c9;
   --b-dots: rgba(0, 0, 0, .09);
-  --b-accent-text: #8f5a00;
+  --b-accent-text: color-mix(in oklab, var(--b-accent) 52%, #000);
   --b-success: #14a352;
   --b-danger: #e0243a;
   color-scheme: light;
 }
-[data-theme="dark"] { color-scheme: dark; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+/* ---------- Palettes ----------
+   Picked from neo-brutalist palettes: one or two loud colours on
+   black / off-white, black structure, hard shadows. */
+
+/* Bubblegum: pink + yellow on warm off-white */
+:root[data-palette="bubblegum"] {
+  --b-primary: #ff90e8;  --b-on-primary: #000;
+  --b-accent:  #ffc900;  --b-on-accent:  #000;
+  --b-bg-dark: #16111a;  --b-bg-light: #f4f4f0;
+}
+/* Acid: neon green + violet on deep navy */
+:root[data-palette="acid"] {
+  --b-primary: #00ff75;  --b-on-primary: #000;
+  --b-accent:  #dd7dff;  --b-on-accent:  #000;
+  --b-bg-dark: #1a1a2e;  --b-bg-light: #eef0f6;
+}
+/* Riso: risograph blue + fluorescent orange (the site's first palette) */
+:root[data-palette="riso"] {
+  --b-primary: #2b3dff;  --b-on-primary: #fff;
+  --b-accent:  #ff5a1f;  --b-on-accent:  #000;
+  --b-bg-dark: #0e0f1a;  --b-bg-light: #f5f1eb;
+}
+/* Sunset: coral red + hot yellow */
+:root[data-palette="sunset"] {
+  --b-primary: #ff5d5d;  --b-on-primary: #000;
+  --b-accent:  #ffe14d;  --b-on-accent:  #000;
+  --b-bg-dark: #141010;  --b-bg-light: #fff8ec;
+}
+/* Grape: lavender + mint */
+:root[data-palette="grape"] {
+  --b-primary: #b18cff;  --b-on-primary: #000;
+  --b-accent:  #2ee6b0;  --b-on-accent:  #000;
+  --b-bg-dark: #120f1c;  --b-bg-light: #f5f2ff;
+}
 
 /* =====================================================================
    2. BASE (element defaults – works without any classes)
@@ -600,6 +643,30 @@ img { max-width: 100%; height: auto; }
 .b-alert--success { background: color-mix(in srgb, var(--b-success) 14%, var(--b-bg)); border-color: var(--b-success); }
 .b-alert--danger  { background: color-mix(in srgb, var(--b-danger) 14%, var(--b-bg));  border-color: var(--b-danger); }
 
+/* Dismissable alert: add a .b-alert__close button (brutal.js removes the alert) */
+.b-alert--dismissible { position: relative; padding-right: 56px; }
+.b-alert__close {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  display: grid;
+  place-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font: 400 1.1rem/1 var(--b-font-display);
+  color: var(--b-ink);
+  background: var(--b-paper);
+  border: var(--b-border-thin) solid var(--b-ink);
+  box-shadow: 2px 2px 0 var(--b-ink);
+  transform: translateY(-50%);
+  cursor: pointer;
+  transition: transform var(--b-speed), box-shadow var(--b-speed), background var(--b-speed);
+}
+.b-alert__close:hover { background: var(--b-accent); color: var(--b-on-accent); }
+.b-alert__close:active { transform: translate(2px, calc(-50% + 2px)); box-shadow: none; }
+.b-alert.is-closing { opacity: 0; transform: translateX(16px); transition: opacity .2s, transform .2s; }
+
 /* =====================================================================
    10. TABLE
    ===================================================================== */
@@ -645,7 +712,207 @@ img.b-frame { width: 100%; height: auto; object-fit: cover; }
 }
 
 /* =====================================================================
-   12. NAV, PROGRESS, DIVIDER
+   12. BACKGROUNDS & PANELS
+   .b-panel = padded box. Combine with any .b-bg--* (also on sections).
+   Coloured backgrounds re-map --b-text/--b-muted so text stays readable.
+   ===================================================================== */
+.b-panel {
+  padding: clamp(20px, 4vw, 40px);
+  border: var(--b-border) solid var(--b-text);
+}
+.b-panel--shadow { box-shadow: var(--b-shadow) var(--b-shadow) 0 var(--b-accent); }
+.b-panel > :last-child { margin-bottom: 0; }
+
+.b-bg--primary, .b-bg--accent, .b-bg--paper, .b-bg--ink {
+  --b-muted: color-mix(in srgb, var(--b-text) 72%, transparent);
+  --b-line: color-mix(in srgb, var(--b-text) 30%, transparent);
+  color: var(--b-text);
+}
+.b-bg--primary { --b-text: var(--b-on-primary); background-color: var(--b-primary); }
+.b-bg--accent  { --b-text: var(--b-on-accent);  background-color: var(--b-accent); }
+.b-bg--paper   { --b-text: var(--b-ink);        background-color: var(--b-paper);
+                 --b-accent-text: color-mix(in oklab, var(--b-accent) 52%, #000); }
+.b-bg--ink     { --b-text: #f2f4f8;             background-color: #0b0c0f;
+                 --b-accent-text: var(--b-accent); --b-dots: rgba(255, 255, 255, .1); }
+.b-bg--primary.b-panel, .b-bg--accent.b-panel, .b-bg--paper.b-panel { border-color: var(--b-ink); }
+.b-bg--ink.b-panel { border-color: #0b0c0f; }
+/* On a coloured background the accent / primary may vanish: fall back to text colour */
+.b-bg--primary a, .b-bg--accent a { text-decoration-color: currentColor; }
+.b-bg--primary a:hover, .b-bg--accent a:hover { color: inherit; text-decoration-thickness: 5px; }
+.b-bg--primary .b-heading, .b-bg--accent .b-heading { border-bottom-color: var(--b-ink); }
+.b-bg--accent .b-kicker, .b-bg--primary .b-kicker { color: inherit; }
+
+/* Patterns (keep the current background colour underneath) */
+.b-bg--dots {
+  background-image: radial-gradient(var(--b-dots) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+}
+.b-bg--grid {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--b-text) 12%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--b-text) 12%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.b-bg--stripes {
+  background-image: repeating-linear-gradient(-45deg,
+    color-mix(in srgb, var(--b-text) 9%, transparent) 0 2px, transparent 2px 14px);
+}
+.b-bg--halftone {
+  background-image: radial-gradient(color-mix(in srgb, var(--b-text) 22%, transparent) 2px, transparent 2.5px);
+  background-size: 12px 12px;
+}
+
+/* Full-bleed band across the whole page width (inside .b-page) */
+.b-band {
+  margin-inline: calc(50% - 50vw);
+  padding: 56px max(16px, calc(50vw - var(--b-container) / 2 + 32px));
+  border-block: var(--b-border) solid var(--b-ink);
+}
+
+/* =====================================================================
+   13. FIGURES & IMAGES IN TEXT
+   ===================================================================== */
+.b-figure { margin: 0 0 1em; }
+.b-figure img, .b-figure svg, .b-figure video { display: block; width: 100%; height: auto; }
+.b-caption {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 3px 8px;
+  font: 700 .75rem/1.3 var(--b-font-sans);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--b-ink);
+  background: var(--b-paper);
+  border: var(--b-border-thin) solid var(--b-ink);
+}
+.b-frame + .b-caption { margin-top: calc(var(--b-shadow) + 8px); }
+
+/* Floated pictures inside text: text wraps around them */
+.b-float-left, .b-float-right { width: min(42%, 280px); margin-bottom: 14px; }
+.b-float-left  { float: left;  margin-right: calc(22px + var(--b-shadow)); margin-top: 6px; }
+.b-float-right { float: right; margin-left: 22px; margin-right: var(--b-shadow); margin-top: 6px; }
+.b-float--sm { width: min(32%, 180px); }
+.b-float--lg { width: min(55%, 400px); }
+@media (max-width: 480px) {
+  .b-float-left, .b-float-right { width: 46%; }
+  .b-float--lg { float: none; width: 100%; margin: 0 0 calc(18px + var(--b-shadow)); }
+}
+.b-clear { clear: both; }
+.b-flow { display: flow-root; } /* contains floats */
+
+/* Wide picture that breaks out of the text column a bit */
+@media (min-width: 960px) { .b-wide { margin-inline: -48px; } }
+
+/* Pull quote that floats inside text */
+.b-pullquote {
+  float: right;
+  width: min(45%, 300px);
+  margin: 6px 0 14px 24px;
+  padding: 16px 18px;
+  font: 400 1.25rem/1.15 var(--b-font-display);
+  text-transform: uppercase;
+  color: var(--b-on-accent);
+  background: var(--b-accent);
+  border: var(--b-border) solid var(--b-ink);
+  box-shadow: var(--b-shadow-sm) var(--b-shadow-sm) 0 var(--b-ink);
+}
+
+/* Sticker look: slightly rotated */
+.b-tilt   { transform: rotate(-2deg); }
+.b-tilt-r { transform: rotate(2deg); }
+
+/* Image gallery */
+.b-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr));
+  gap: calc(var(--b-gap) + var(--b-shadow-sm));
+  margin: 0 0 1em;
+  padding: 0;
+  list-style: none;
+}
+.b-gallery > li { margin: 0; }
+.b-gallery > li::marker { content: none; }
+.b-gallery img, .b-gallery svg, .b-gallery__item {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: var(--b-border) solid var(--b-ink);
+  box-shadow: var(--b-shadow-sm) var(--b-shadow-sm) 0 var(--b-primary);
+  transition: transform var(--b-speed), box-shadow var(--b-speed);
+}
+.b-gallery a:hover img, .b-gallery a:hover svg, .b-gallery a:hover .b-gallery__item,
+.b-gallery img:hover, .b-gallery svg:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: calc(var(--b-shadow-sm) + 3px) calc(var(--b-shadow-sm) + 3px) 0 var(--b-accent);
+}
+
+/* Responsive embed (YouTube, maps…) */
+.b-embed {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border: var(--b-border) solid var(--b-ink);
+  box-shadow: var(--b-shadow) var(--b-shadow) 0 var(--b-primary);
+  background: #0b0c0f;
+}
+.b-embed > iframe, .b-embed > video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+.b-ratio-square { aspect-ratio: 1; object-fit: cover; }
+.b-ratio-wide   { aspect-ratio: 16 / 9; object-fit: cover; }
+.b-ratio-tall   { aspect-ratio: 3 / 4; object-fit: cover; }
+
+/* Media object, picture on the right */
+.b-media--reverse .b-media__img { float: right; margin: 6px var(--b-shadow) 12px 22px; }
+@media (min-width: 700px) {
+  .b-media--reverse { grid-template-columns: 1fr 240px; }
+  .b-media--reverse .b-media__img { order: 2; margin: 0; }
+}
+
+/* =====================================================================
+   14. THEME SWITCHER (used by brutal.js, optional)
+   ===================================================================== */
+.b-switcher {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 16px;
+  padding: 10px 16px;
+  font: 700 .8rem/1 var(--b-font-sans);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--b-text);
+  background: var(--b-bg);
+  border-bottom: var(--b-border) solid var(--b-text);
+}
+@media (max-width: 699px) { .b-switcher { position: static; } }
+.b-switcher__group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.b-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px 4px 4px;
+  font: inherit;
+  color: var(--b-text);
+  background: transparent;
+  border: var(--b-border-thin) solid var(--b-line);
+  cursor: pointer;
+}
+.b-swatch::before {
+  content: "";
+  width: 22px;
+  height: 22px;
+  background: linear-gradient(135deg, var(--sw-a) 50%, var(--sw-b) 50%);
+  border: var(--b-border-thin) solid var(--b-ink);
+}
+.b-swatch:hover { border-color: var(--b-text); }
+.b-swatch[aria-pressed="true"] { border-color: var(--b-text); box-shadow: 3px 3px 0 var(--b-accent); }
+
+/* =====================================================================
+   15. NAV, PROGRESS, DIVIDER
    ===================================================================== */
 .b-nav {
   display: flex;
@@ -688,7 +955,7 @@ img.b-frame { width: 100%; height: auto; object-fit: cover; }
 }
 
 /* =====================================================================
-   13. MOTION
+   16. MOTION
    ===================================================================== */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }

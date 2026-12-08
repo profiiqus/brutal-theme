@@ -1,10 +1,10 @@
 {
   "name": "brutal-theme",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Brutalist CSS: hard borders, hard shadows, heavy type, cyan + amber.",
   "main": "dist/brutal.min.css",
   "style": "brutal.css",
-  "files": ["brutal.css", "dist/"],
+  "files": ["brutal.css", "brutal.js", "dist/"],
   "scripts": {
     "build": "lightningcss --minify --targets \">= 0.5%, not dead\" brutal.css -o dist/brutal.min.css"
   },
