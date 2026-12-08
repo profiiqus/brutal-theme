@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 – 2026-12-08
+
+- Modal component on the native `<dialog>`: `b-modal`, `b-modal__body/title/close/actions`, `b-modal--accent`
+- `brutal.js`: `data-modal-open` / `data-modal-close`, click outside closes
+- Showcase: GitHub button in the top bar, modal demos
+
 ## 1.0.0 – 2026-12-08
 
 First stable release. Class names (`b-*`), tokens (`--b-*`) and the

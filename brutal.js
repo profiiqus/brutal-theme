@@ -1,7 +1,9 @@
 /*!
- * brutal.js v1.0.0 – optional helpers for brutal.css (MIT)
+ * brutal.js v1.1.0 – optional helpers for brutal.css (MIT)
  * - [data-dismiss] / .b-alert__close  closes its .b-alert
  * - .b-chip[data-filter] inside [data-filter-for="#list"] filters .b-tag[data-cat]
+ * - [data-modal-open="#id"] opens a <dialog class="b-modal">, [data-modal-close]
+ *   or a click on the backdrop closes it
  * - [data-palette-set="name"] and [data-theme-set="auto|light|dark"] switch
  *   the palette / mode on <html> and remember the choice in localStorage
  */
@@ -28,6 +30,24 @@
     document.querySelectorAll('[data-theme-set]').forEach((b) =>
       b.setAttribute('aria-pressed', String(b.dataset.themeSet === thm)));
   }
+
+  // ---- modal ------------------------------------------------------------
+  document.addEventListener('click', (e) => {
+    const open = e.target.closest('[data-modal-open]');
+    if (open) {
+      const dlg = document.querySelector(open.dataset.modalOpen);
+      if (dlg && typeof dlg.showModal === 'function') { e.preventDefault(); dlg.showModal(); }
+      return;
+    }
+    const close = e.target.closest('[data-modal-close]');
+    if (close) { const dlg = close.closest('dialog'); if (dlg) dlg.close(); return; }
+    // click on the backdrop = the dialog element itself, outside its body
+    if (e.target.matches('dialog.b-modal[open]')) {
+      const r = e.target.getBoundingClientRect();
+      const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      if (!inside) e.target.close();
+    }
+  });
 
   document.addEventListener('click', (e) => {
     const t = e.target.closest('[data-palette-set], [data-theme-set], [data-dismiss], .b-alert__close, .b-chip[data-filter]');

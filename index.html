@@ -76,7 +76,7 @@
 
     <!-- ============ HERO ============ -->
     <header class="b-section" style="margin-top:56px">
-      <p class="b-kicker">CSS library · v1.0.0</p>
+      <p class="b-kicker">CSS library · v1.1.0</p>
       <h1 class="b-display">
         <span>Brutal</span>
         <span class="b-block">Styles</span>
@@ -247,7 +247,7 @@
         <article class="b-card b-card--dark">
           <h3 class="b-card__title b-card__title--sm">Dark card</h3>
           <p>Follows the page colours, border in the text colour.</p>
-          <div class="b-card__footer">v1.0.0</div>
+          <div class="b-card__footer">v1.1.0</div>
         </article>
       </div>
     </section>
@@ -445,7 +445,7 @@
 
     <!-- ============ MISC ============ -->
     <section class="b-section" id="misc">
-      <h2 class="b-heading">Alerts, table, media</h2>
+      <h2 class="b-heading">Alerts, modal, table, media</h2>
 
       <h3>Alerts</h3>
       <div class="b-stack" id="alerts">
@@ -458,6 +458,38 @@
           <button class="b-alert__close" type="button" aria-label="Close">✕</button></div>
       </div>
       <p style="margin-top:14px"><button class="b-btn b-btn--ghost b-btn--sm" type="button" onclick="location.hash='misc';location.reload()">Bring the alerts back</button></p>
+
+      <h3 style="margin-top:40px">Modal</h3>
+      <div class="b-row">
+        <button class="b-btn b-btn--primary" type="button" data-modal-open="#demo-modal">Open modal</button>
+        <a class="b-btn" href="#cv-en" data-modal-open="#cv-modal">Download CV</a>
+      </div>
+      <p class="b-muted" style="margin-top:12px">Native <code>&lt;dialog&gt;</code>: Esc, the ✕ button or a click outside closes it.
+        Without JS the link keeps working as a normal link.</p>
+
+      <dialog class="b-modal" id="demo-modal" aria-labelledby="demo-modal-title">
+        <div class="b-modal__body">
+          <button class="b-modal__close" type="button" data-modal-close aria-label="Close">✕</button>
+          <h2 class="b-modal__title" id="demo-modal-title">Deploy to production?</h2>
+          <p>This pushes v1.1.0 to all servers. You can roll back from the dashboard.</p>
+          <div class="b-modal__actions">
+            <button class="b-btn b-btn--ghost" type="button" data-modal-close>Cancel</button>
+            <button class="b-btn b-btn--danger" type="button" data-modal-close>Deploy</button>
+          </div>
+        </div>
+      </dialog>
+
+      <dialog class="b-modal b-modal--accent" id="cv-modal" aria-labelledby="cv-modal-title">
+        <div class="b-modal__body">
+          <button class="b-modal__close" type="button" data-modal-close aria-label="Close">✕</button>
+          <h2 class="b-modal__title" id="cv-modal-title">Which language?</h2>
+          <p>Pick a version of the CV.</p>
+          <div class="b-modal__actions">
+            <a class="b-btn b-btn--primary" href="#cv-en" data-modal-close>English</a>
+            <a class="b-btn b-btn--accent" href="#cv-cz" data-modal-close>Čeština</a>
+          </div>
+        </div>
+      </dialog>
 
       <div class="demo b-table-wrap">
         <table class="b-table">

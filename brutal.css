@@ -1,5 +1,5 @@
 /*!
- * brutal.css v1.0.0
+ * brutal.css v1.1.0
  * Brutalist styles from pavelfesenko.com: hard borders, hard shadows,
  * heavy type, electric cyan + amber. Plain CSS, no build step needed.
  * MIT License
@@ -666,6 +666,57 @@ img { max-width: 100%; height: auto; }
 .b-alert__close:hover { background: var(--b-accent); color: var(--b-on-accent); }
 .b-alert__close:active { transform: translate(2px, calc(-50% + 2px)); box-shadow: none; }
 .b-alert.is-closing { opacity: 0; transform: translateX(16px); transition: opacity .2s, transform .2s; }
+
+/* Modal: native <dialog class="b-modal">. Open with brutal.js
+   (data-modal-open="#id") or dialog.showModal(). */
+.b-modal {
+  --b-text: var(--b-ink);      /* ghost buttons, links etc. inside read on paper */
+  --b-muted: #555b67;
+  --b-line: #c9ccd2;
+  width: min(92vw, 520px);
+  max-height: 88vh;
+  padding: 0;
+  color: var(--b-ink);
+  background: var(--b-paper);
+  border: var(--b-border) solid var(--b-ink);
+  border-radius: var(--b-radius);
+  box-shadow: var(--b-shadow) var(--b-shadow) 0 var(--b-primary);
+  overflow: visible;
+}
+.b-modal::backdrop {
+  background-color: rgba(11, 12, 15, .72);
+  background-image: radial-gradient(rgba(255, 255, 255, .12) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+}
+.b-modal[open] { animation: b-pop .16s ease-out; }
+@keyframes b-pop { from { opacity: 0; transform: translate(-6px, -6px); } }
+.b-modal__body { position: relative; padding: 26px 26px 24px; max-height: 88vh; overflow-y: auto; }
+.b-modal__title {
+  margin: 0 44px 10px 0;
+  font: 400 1.6rem/1.05 var(--b-font-display);
+  text-transform: uppercase;
+}
+.b-modal__body > p { margin: 0 0 18px; }
+.b-modal__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.b-modal__actions .b-btn { flex: 1 1 160px; }
+.b-modal__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  font: 400 1.1rem/1 var(--b-font-display);
+  color: var(--b-ink);
+  background: var(--b-paper);
+  border: var(--b-border-thin) solid var(--b-ink);
+  box-shadow: 2px 2px 0 var(--b-ink);
+  cursor: pointer;
+}
+.b-modal__close:hover { background: var(--b-accent); color: var(--b-on-accent); }
+.b-modal--accent { box-shadow: var(--b-shadow) var(--b-shadow) 0 var(--b-accent); }
 
 /* =====================================================================
    10. TABLE

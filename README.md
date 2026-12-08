@@ -32,8 +32,8 @@ Copy `dist/brutal.min.css` (minified, ~23 KB) or `brutal.css` (readable, comment
 next to your page. When the repository is public you can also load a fixed version from jsDelivr:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/profiiqus/brutal-theme@v1.0.0/dist/brutal.min.css">
-<script src="https://cdn.jsdelivr.net/gh/profiiqus/brutal-theme@v1.0.0/brutal.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/profiiqus/brutal-theme@v1.1.0/dist/brutal.min.css">
+<script src="https://cdn.jsdelivr.net/gh/profiiqus/brutal-theme@v1.1.0/brutal.js"></script>
 ```
 
 Then a minimal page:
@@ -76,6 +76,7 @@ All classes start with `b-` so they don't clash with your own CSS.
 | Cards | `b-card` + `--link` (clickable, lifts on hover), `--shadow`, `--primary`, `--accent`, `--dark`; parts `b-card__title` (`--sm`), `b-card__sub`, `b-card__arrow`, `b-card__footer` |
 | Chips & tags | `b-chip` (active with `aria-pressed="true"` or `.is-active`), `b-tags` + `b-tag` (`.is-dim` fades one out), `b-label` + `--primary/--accent/--success/--danger`, `b-badge` |
 | Forms | `b-field` (label + control + hint), `b-input`, `b-select`, `b-textarea`, `b-check` (wraps a checkbox or radio), `b-hint`, `b-hint--error`, `aria-invalid="true"` for errors |
+| Modal | `<dialog class="b-modal">` + `b-modal__body`, `b-modal__title`, `b-modal__close`, `b-modal__actions`; `b-modal--accent`. Open with `data-modal-open="#id"` (brutal.js) or `dialog.showModal()` |
 | Feedback | `b-alert` + `--accent/--success/--danger`, `b-alert--dismissible` + `b-alert__close` (X button, needs `brutal.js`), `b-progress` (`<span style="--value:72%">`) |
 | Backgrounds | `b-panel` (+ `--shadow`), colours `b-bg--primary/--accent/--paper/--ink`, patterns `b-bg--dots/--grid/--stripes/--halftone` (combine a colour with a pattern), `b-band` (full-width strip) |
 | Images in text | `b-figure` + `b-caption`, `b-float-left` / `b-float-right` (+ `b-float--sm/--lg`), `b-flow` (wrapper that contains floats), `b-clear`, `b-pullquote`, `b-tilt` / `b-tilt-r`, `b-gallery`, `b-embed` (16:9 iframe/video), `b-ratio-square/-wide/-tall`, `b-media--reverse` |
@@ -107,6 +108,19 @@ The showcase (`index.html`) has a copy-paste example of each one.
   <strong>Error</strong> Pipeline failed.
   <button class="b-alert__close" type="button" aria-label="Close">✕</button>
 </div>
+
+<!-- modal: the link still works without JS -->
+<a class="b-btn" href="cv-en.pdf" data-modal-open="#cv">Download CV</a>
+<dialog class="b-modal" id="cv" aria-labelledby="cv-title">
+  <div class="b-modal__body">
+    <button class="b-modal__close" type="button" data-modal-close aria-label="Close">✕</button>
+    <h2 class="b-modal__title" id="cv-title">Which language?</h2>
+    <div class="b-modal__actions">
+      <a class="b-btn b-btn--primary" href="cv-en.pdf" data-modal-close>English</a>
+      <a class="b-btn b-btn--accent" href="cv-cz.pdf" data-modal-close>Čeština</a>
+    </div>
+  </div>
+</dialog>
 
 <!-- picture in text: the paragraph wraps around it -->
 <div class="b-prose b-flow">
@@ -203,7 +217,7 @@ Dark is the default; light follows the visitor's system setting. To force one:
 
 ## 5. brutal.js (optional)
 
-The CSS works on its own. `brutal.js` (3 KB, no dependencies) adds three things:
+The CSS works on its own. `brutal.js` (4 KB, no dependencies) adds four things:
 
 - **Closing alerts:** any `.b-alert__close` (or an element with `data-dismiss=".selector"`) removes its alert.
 - **Filter chips**, like on the homepage:
@@ -217,6 +231,7 @@ The CSS works on its own. `brutal.js` (3 KB, no dependencies) adds three things:
     <li class="b-tag" data-cat="infra">Docker</li>
   </ul>
   ```
+- **Modals:** `data-modal-open="#id"` opens a `<dialog class="b-modal">`; `data-modal-close`, Esc or a click outside closes it.
 - **Palette and mode switching** with `data-palette-set` / `data-theme-set`, saved in `localStorage`.
 
 ## 6. Building the minified file
